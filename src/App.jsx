@@ -10,12 +10,15 @@ import {
 } from "react-icons/fa";
 import { IoSearch } from "react-icons/io5";
 import { LuShoppingCart } from "react-icons/lu";
+import { BiMoon } from "react-icons/bi";
 
 const App = () => {
   const [count, setcount] = useState(1);
   const [mainImage, setMainimg] = useState("/imgs/image 1.png");
+  const [darkMode, setDarkMode] = useState(false);
+  const [mainModal, setmainModal] = useState(false);
   return (
-    <>
+    <div className={darkMode ? `night active` : `night`}>
       <header>
         <nav>
           <div className="container">
@@ -29,6 +32,32 @@ const App = () => {
         </nav>
 
         <div className="hero">
+          <div className={mainModal ? `modal active` : `modal`}>
+            <div className="exit" onClick={(e)=>{
+              e.preventDefault()
+              setmainModal(!true)
+            }}>  <span>X</span> </div>
+            <h1 className="flex">
+              <div className="icon">
+                <FaRegUserCircle />
+              </div>
+              <div className="user">Profile</div>
+            </h1>
+            <h1 className="flex1">
+              <div className="icon1">
+                <BiMoon />
+              </div>
+              <div
+                className="users"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setDarkMode(!darkMode);
+                }}
+              >
+                Dark
+              </div>
+            </h1>
+          </div>
           <div className="container">
             <div className="logo">
               <img src="/imgs/SHOP.CO.png" alt="" />
@@ -64,7 +93,12 @@ const App = () => {
               <div className="icon">
                 <LuShoppingCart className="gray" />
               </div>
-              <div className="icon">
+              <div
+                className="icon"
+                onClick={() => {
+                  setmainModal(true);
+                }}
+              >
                 <FaRegUserCircle className="gray" />
               </div>
             </div>
@@ -148,8 +182,8 @@ const App = () => {
                   </span>{" "}
                 </div>
                 <div className="spans">
-                  <span>${count*260}</span>
-                  <span>$300</span>
+                  <span>${count * 260}</span>
+                  <span className="price">$300</span>
                   <div className="discount">
                     <span>-40%</span>
                   </div>
@@ -224,7 +258,7 @@ const App = () => {
           </div>
         </section>
       </main>
-    </>
+    </div>
   );
 };
 
